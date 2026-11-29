@@ -479,6 +479,34 @@ paths:
           $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags:
+        - agent
+      summary: Remove an agent
+      description: |
+        Permanently removes an agent belonging to the authenticated user's workspace.
+
+        The agent's API key stops working immediately. Its tags, check results and
+        vitals are deleted with it. Endpoints linked to the agent are kept but become
+        unlinked. This operation cannot be undone.
+
+        **Permissions:** Requires a valid OAuth2 session. Agent API keys are not accepted.
+      operationId: deleteAgent
+      security:
+        - OAuth2AuthorizationCode: [agent:write]
+      parameters:
+        - $ref: '#/components/parameters/AgentId'
+      responses:
+        '204':
+          description: Agent removed successfully
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
 
   # ============================================
   # RESULT ENDPOINTS
